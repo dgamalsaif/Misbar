@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { useSiteContentSettings } from "@/hooks/use-site-content-settings";
+import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import type { ResearchOpportunity } from "@/lib/researchData";
 import { LINKABLE_ROUTES, type HomeSectionId } from "../../../../lib/site-experience";
 
@@ -124,6 +125,7 @@ export default function Home() {
   const home = settings.experience.home;
   const legacy = settings.pages.home;
   const { state, retry } = usePrograms();
+  const revealRef = useScrollReveal<HTMLDivElement>(settings.experience.theme.motion);
   const L = (b: { ar: string; en: string }) => b[language] || "";
   const Arrow = language === "ar" ? ArrowLeft : ArrowRight;
   const [heroImageFailed, setHeroImageFailed] = useState(false);
@@ -143,6 +145,7 @@ export default function Home() {
   const sections: Record<HomeSectionId, () => ReactNode> = {
     hero: () => (
       <section key="hero" className="m-home-hero-v2" data-testid="section-hero">
+        <div className="m-particles" aria-hidden="true">{Array.from({ length: 7 }, (_, i) => <span key={i} />)}</div>
         <div className="m-home-hero-grid m-container">
           <div className="m-home-copy">
             <p className="m-home-kicker m-rise" data-testid="text-hero-eyebrow"><span className="m-home-kicker-mark" aria-hidden="true" />{legacyTitle && legacyTitle !== (language === "ar" ? settings.brand.siteNameAr : settings.brand.siteNameEn) ? legacyTitle : L(home.hero.eyebrow)}</p>
@@ -227,8 +230,8 @@ export default function Home() {
                 const title = (language === "ar" ? p.titleAr : p.titleEn) || p.title;
                 const specialty = (language === "ar" ? p.specialtyAr : p.specialtyEn) || p.specialty;
                 return <Link key={p.id} href={`/research/${p.id}`} className="m-card m-home-program-card" style={{ animationDelay: `${i * 60}ms` }} data-testid={`card-program-${p.id}`}>
-                  <div className="m-home-program-card-top"><span className="m-home-program-index">{String(i + 1).padStart(2, "0")}</span><span className="m-home-specialty">{specialty}</span></div>
-                  <h3>{title}</h3>
+                  <div className="m-home-program-card-top"><span className="m-home-program-index">{String(i + 1).padStart(2, "0")}</span>{specialty && <span className="m-home-specialty">{specialty}</span>}</div>
+                  <h3>{title || (language === "ar" ? "فرصة بحثية — افتحها لعرض المتاح" : "Research opportunity — open to view details")}</h3>
                   <div className="m-home-program-meta"><span><Users size={15} />{p.seatsLeft}/{p.totalSeats}</span>{p.duration && <span><CalendarClock size={15} />{p.duration}</span>}<Arrow size={16} className="m-home-program-arrow" /></div>
                 </Link>;
               })}
@@ -356,5 +359,5 @@ export default function Home() {
     ),
   };
 
-  return <div dir={dir} className="m-home-page">{home.sections.filter((s) => s.visible).map((s) => sections[s.id]())}</div>;
+  return <div ref={revealRef} dir={dir} className="m-home-page">{home.sections.filter((s) => s.visible).map((s) => sections[s.id]())}</div>;
 }

@@ -43,11 +43,11 @@
 
 :root {
   /* Misbar palette — overwritten at runtime by ThemeSync from experience.theme */
-  --m-primary: #164f3a;
-  --m-gold: #b68b42;
-  --m-ink: #27382f;
-  --m-bg: #f1f3eb;
-  --m-surface: #fbfaf5;
+  --m-primary: #065634;
+  --m-gold: #d4af37;
+  --m-ink: #0b3d2e;
+  --m-bg: #f8fafc;
+  --m-surface: #ffffff;
   --m-radius: 1rem;
   --m-btn-radius: 999px;
   --m-space: 1;

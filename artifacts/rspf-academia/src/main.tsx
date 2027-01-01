@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./index.css";
+import "./reference-theme.css";
 
 const canonicalHost = "srmaacademy.com";
 const isLegacyWwwHost = window.location.hostname === `www.${canonicalHost}`;

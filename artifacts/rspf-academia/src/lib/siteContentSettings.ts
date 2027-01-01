@@ -361,9 +361,9 @@ export const DEFAULT_SITE_CONTENT_SETTINGS: SiteContentSettings = {
   coordinatorFormDescriptionEn: "Enter the student's details exactly as they appear in their academic documents.",
   participantTitleLanguage: "english",
   coordinatorTitleLanguage: "english",
-  primaryColor: "#164f3a",
-  accentColor: "#b68b42",
-  cardBackgroundColor: "#fbfaf5",
+  primaryColor: "#065634",
+  accentColor: "#d4af37",
+  cardBackgroundColor: "#ffffff",
   opportunityDisplayMode: "grid",
   showOpportunityDetails: true,
   opportunityFilterVisibility: {
@@ -533,9 +533,9 @@ const LEGACY_BRAND_MAP: Record<string, string> = {
   "SRMA Research Academy": "Misbar",
   "SRMA": "Misbar",
   "/srma-logo.jpg": "/misbar-logo.svg",
-  "#0d765c": "#164f3a",
-  "#0b5145": "#164f3a",
-  "#065634": "#164f3a",
+  "#0d765c": "#065634",
+  "#0b5145": "#065634",
+  "#164f3a": "#065634",
 };
 const LEGACY_PAGE_TEXT: Record<string, string> = {
   "نحو مجتمع بحثي أكثر تأثيراً": "فرص بحثية طبية بوضوح وأمانة",
@@ -566,14 +566,17 @@ export function normalizeSiteContentSettings(input: unknown): SiteContentSetting
     "#0b5145": D.primaryColor,
     "#0d765c": D.primaryColor,
     "#117b59": D.primaryColor,
+    "#164f3a": D.primaryColor,
   }, D.primaryColor);
   const accentColor = migrateDefaultColor(raw.accentColor, {
     "#d4af37": D.accentColor,
     "#c69b35": D.accentColor,
     "#e9a020": D.accentColor,
     "#e2a229": D.accentColor,
+    "#b68b42": D.accentColor,
   }, D.accentColor);
   const cardBackgroundColor = migrateDefaultColor(raw.cardBackgroundColor, {
+    "#fbfaf5": D.cardBackgroundColor,
     "#ffffff": D.cardBackgroundColor,
     "#fffdf8": D.cardBackgroundColor,
     "#fffdf6": D.cardBackgroundColor,

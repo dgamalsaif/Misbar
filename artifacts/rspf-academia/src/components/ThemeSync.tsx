@@ -5,7 +5,8 @@ import type { BodyFont, HeadingFont } from "../../../../lib/site-experience";
 export const FONT_FAMILIES: Record<HeadingFont | BodyFont, { css: string; query: string; label: string }> = {
   readex: { css: "'Readex Pro'", query: "Readex+Pro:wght@400;500;600;700", label: "Readex Pro" },
   amiri: { css: "'Amiri'", query: "Amiri:wght@400;700", label: "Amiri (نسخ كلاسيكي)" },
-  tajawal: { css: "'Tajawal'", query: "Tajawal:wght@400;500;700;800", label: "Tajawal" },
+  tajawal: { css: "'Tajawal'", query: "Tajawal:wght@400;500;700;800;900", label: "Tajawal" },
+  cairo: { css: "'Cairo'", query: "Cairo:wght@400;600;700;900", label: "Cairo" },
   ibmPlexArabic: { css: "'IBM Plex Sans Arabic'", query: "IBM+Plex+Sans+Arabic:wght@400;500;600;700", label: "IBM Plex Sans Arabic" },
   notoKufi: { css: "'Noto Kufi Arabic'", query: "Noto+Kufi+Arabic:wght@400;600;700", label: "Noto Kufi Arabic" },
   notoNaskh: { css: "'Noto Naskh Arabic'", query: "Noto+Naskh+Arabic:wght@400;600;700", label: "Noto Naskh Arabic" },

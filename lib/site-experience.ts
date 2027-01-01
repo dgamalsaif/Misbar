@@ -39,7 +39,7 @@ export const THEME_PRESETS = [
   "custom",
 ] as const;
 export const HEADING_FONTS = ["readex", "amiri", "tajawal", "ibmPlexArabic", "notoKufi"] as const;
-export const BODY_FONTS = ["ibmPlexArabic", "tajawal", "readex", "notoNaskh"] as const;
+export const BODY_FONTS = ["ibmPlexArabic", "tajawal", "readex", "notoNaskh", "cairo"] as const;
 export const RADIUS_SCALES = ["sharp", "soft", "round"] as const;
 export const BUTTON_STYLES = ["pill", "rounded", "square"] as const;
 export const CARD_STYLES = ["elevated", "outline", "flat", "tinted"] as const;
@@ -226,7 +226,7 @@ const t = (ar: string, en: string): BiText => ({ ar, en });
 const nav = (route: LinkableRouteId, ar: string, en: string, highlight = false, visible = true): NavItem => ({ route, label: t(ar, en), visible, highlight });
 
 export const THEME_PRESET_VALUES: Record<Exclude<ThemePreset, "custom">, Pick<ThemeSettings, "primary" | "gold" | "ink" | "background" | "surface">> = {
-  misbar: { primary: "#164f3a", gold: "#b68b42", ink: "#27382f", background: "#f1f3eb", surface: "#fbfaf5" },
+  misbar: { primary: "#065634", gold: "#d4af37", ink: "#0b3d2e", background: "#f8fafc", surface: "#ffffff" },
   oasis: { primary: "#0f6b55", gold: "#b8892a", ink: "#102620", background: "#eef4ee", surface: "#fbfdf9" },
   sandstone: { primary: "#2f5d3a", gold: "#a8742a", ink: "#2a2117", background: "#f4ede0", surface: "#fffaf0" },
   nightClinic: { primary: "#0e3d36", gold: "#d2a744", ink: "#0f1c1a", background: "#e9ece6", surface: "#fafbf6" },
@@ -250,6 +250,14 @@ const PREVIOUS_MISBAR_THEME_VALUES = {
   surface: "#fffdf8",
 };
 
+const EARTH_MISBAR_THEME_VALUES = {
+  primary: "#164f3a",
+  gold: "#b68b42",
+  ink: "#27382f",
+  background: "#f1f3eb",
+  surface: "#fbfaf5",
+};
+
 const chrome = (ar: string, en: string): PageChrome => ({ eyebrow: t(ar, en), showEyebrow: true });
 const seo = (tAr: string, tEn: string, dAr: string, dEn: string, noIndex = false): SeoEntry => ({ title: t(tAr, tEn), description: t(dAr, dEn), imageUrl: "", noIndex });
 
@@ -258,8 +266,8 @@ export const DEFAULT_EXPERIENCE_SETTINGS: ExperienceSettings = {
   theme: {
     preset: "misbar",
     ...THEME_PRESET_VALUES.misbar,
-    headingFont: "readex",
-    bodyFont: "ibmPlexArabic",
+    headingFont: "tajawal",
+    bodyFont: "cairo",
     baseFontSize: 16,
     headingScale: 1,
     radius: "soft",
@@ -789,7 +797,9 @@ function parse(input: unknown, strict: boolean): ExperienceSettings {
     th.surface === palette.surface;
   const migrateDefaultPalette =
     (requestedThemePreset === "misbar" &&
-      (matchesPalette(LEGACY_MISBAR_THEME_VALUES) || matchesPalette(PREVIOUS_MISBAR_THEME_VALUES)));
+      (matchesPalette(LEGACY_MISBAR_THEME_VALUES) || matchesPalette(PREVIOUS_MISBAR_THEME_VALUES) || matchesPalette(EARTH_MISBAR_THEME_VALUES)));
+  // Upgrade the shipped font pair together with the shipped palette; custom font choices are kept.
+  const migrateDefaultFonts = migrateDefaultPalette && th.headingFont === "readex" && th.bodyFont === "ibmPlexArabic";
   const theme: ThemeSettings = {
     preset: migrateDefaultPalette ? "misbar" : requestedThemePreset,
     primary: migrateDefaultPalette ? THEME_PRESET_VALUES.misbar.primary : color(s, th.primary, D.theme.primary, "theme.primary"),
@@ -797,8 +807,8 @@ function parse(input: unknown, strict: boolean): ExperienceSettings {
     ink: migrateDefaultPalette ? THEME_PRESET_VALUES.misbar.ink : color(s, th.ink, D.theme.ink, "theme.ink"),
     background: migrateDefaultPalette ? THEME_PRESET_VALUES.misbar.background : color(s, th.background, D.theme.background, "theme.background"),
     surface: migrateDefaultPalette ? THEME_PRESET_VALUES.misbar.surface : color(s, th.surface, D.theme.surface, "theme.surface"),
-    headingFont: oneOf(s, th.headingFont, HEADING_FONTS, D.theme.headingFont, "theme.headingFont"),
-    bodyFont: oneOf(s, th.bodyFont, BODY_FONTS, D.theme.bodyFont, "theme.bodyFont"),
+    headingFont: migrateDefaultFonts ? D.theme.headingFont : oneOf(s, th.headingFont, HEADING_FONTS, D.theme.headingFont, "theme.headingFont"),
+    bodyFont: migrateDefaultFonts ? D.theme.bodyFont : oneOf(s, th.bodyFont, BODY_FONTS, D.theme.bodyFont, "theme.bodyFont"),
     baseFontSize: num(s, th.baseFontSize, D.theme.baseFontSize, EXPERIENCE_LIMITS.fontMin, EXPERIENCE_LIMITS.fontMax, "theme.baseFontSize", true),
     headingScale: num(s, th.headingScale, D.theme.headingScale, EXPERIENCE_LIMITS.headingScaleMin, EXPERIENCE_LIMITS.headingScaleMax, "theme.headingScale"),
     radius: oneOf(s, th.radius, RADIUS_SCALES, D.theme.radius, "theme.radius"),
