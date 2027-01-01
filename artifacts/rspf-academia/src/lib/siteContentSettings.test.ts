@@ -128,11 +128,11 @@ test("legacy default colors migrate to the refreshed palette while custom colors
     experience: legacyTheme,
   });
 
-  assert.equal(refreshed.primaryColor, "#164f3a");
-  assert.equal(refreshed.accentColor, "#b68b42");
-  assert.equal(refreshed.cardBackgroundColor, "#fbfaf5");
-  assert.equal(refreshed.experience.theme.primary, "#164f3a");
-  assert.equal(refreshed.experience.theme.gold, "#b68b42");
+  assert.equal(refreshed.primaryColor, "#065634");
+  assert.equal(refreshed.accentColor, "#d4af37");
+  assert.equal(refreshed.cardBackgroundColor, "#ffffff");
+  assert.equal(refreshed.experience.theme.primary, "#065634");
+  assert.equal(refreshed.experience.theme.gold, "#d4af37");
 
   const custom = normalizeSiteContentSettings({
     primaryColor: "#1c6491",
